@@ -1,10 +1,10 @@
-from django.urls import reverse_lazy
-from django.views.generic import ListView, CreateView, UpdateView, DeleteView
-from django.views import View
 from django.shortcuts import get_object_or_404, redirect
+from django.urls import reverse_lazy
+from django.views import View
+from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
-from .models import Task
 from .forms import TaskForm
+from .models import Task
 
 
 class TaskListView(ListView):
