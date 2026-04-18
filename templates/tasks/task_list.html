@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Tasks{% endblock %}
+
+{% block content %}
+<h1>My Tasks</h1>
+
+{% if tasks %}
+  <ul class="task-list">
+    {% for task in tasks %}
+      <li class="task-item {% if task.is_completed %}completed{% endif %}">
+        <div class="task-info">
+          <strong>{{ task.title }}</strong>
+          {% if task.description %}
+            <p>{{ task.description }}</p>
+          {% endif %}
+          <small>Created {{ task.created_at|date:"N j, Y" }}</small>
+        </div>
+        <div class="task-actions">
+          <form method="post" action="{% url 'task-toggle' task.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-toggle">
+              {% if task.is_completed %}Reopen{% else %}Complete{% endif %}
+            </button>
+          </form>
+          <a href="{% url 'task-update' task.pk %}" class="btn">Edit</a>
+          <a href="{% url 'task-delete' task.pk %}" class="btn btn-danger">Delete</a>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No tasks yet. <a href="{% url 'task-create' %}">Create your first task.</a></p>
+{% endif %}
+{% endblock %}
